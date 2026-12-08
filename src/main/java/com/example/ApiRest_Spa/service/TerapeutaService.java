@@ -15,6 +15,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 @Service
@@ -65,6 +66,9 @@ public class TerapeutaService {
                 .idSucursal(t.getSucursal() != null ? t.getSucursal().getId_sucursal() : null)
                 .nombreSucursal(t.getSucursal() != null ? t.getSucursal().getNombre() : null)
                 .fechaContratacion(t.getFecha_contratacion())
+                .especialidades(t.getServicios() != null
+                        ? t.getServicios().stream().map(servicio -> servicio.getNombre()).toList()
+                        : Collections.emptyList())
                 .build();
     }
 
