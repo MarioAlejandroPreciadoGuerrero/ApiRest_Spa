@@ -185,6 +185,19 @@ VALUES
     ('Envoltura corporal', 60, 'Tratamiento corporal hidratante y relajante.', 'Tratamientos', 950.00),
     ('Masaje deportivo', 60, 'Masaje para recuperación y bienestar muscular.', 'Masajes', 900.00);
 ```
+Si ya tienes los servicios insertados en tu base de datos local y solo quieres asignarles sus imágenes sin recrear la base:
+USE spa_db;
+
+UPDATE servicios SET url_imagen = 'img/img_servicio_masaje_deportivo.jpg' WHERE nombre = 'Masaje deportivo';
+UPDATE servicios SET url_imagen = 'img/img_servicio_envoltura_corporal.jpg' WHERE nombre = 'Envoltura corporal';
+UPDATE servicios SET url_imagen = 'img/img_servicio_exfoliacion_corporal.jpg' WHERE nombre = 'Exfoliación corporal';
+UPDATE servicios SET url_imagen = 'img/img_servicio_reflexologia.jpg' WHERE nombre = 'Reflexología';
+UPDATE servicios SET url_imagen = 'img/img_servicio_facial_revitalizante.jpg' WHERE nombre = 'Facial revitalizante';
+UPDATE servicios SET url_imagen = 'img/img_servicio_facial_hidratante.png' WHERE nombre = 'Facial hidratante';
+UPDATE servicios SET url_imagen = 'img/img_servicio_masaje_aromaterapia.jpg' WHERE nombre = 'Aromaterapia';
+UPDATE servicios SET url_imagen = 'img/img_servicio_masaje_piedras.png' WHERE nombre = 'Masaje con piedras calientes';
+UPDATE servicios SET url_imagen = 'img/img_servicio_masaje.png' WHERE nombre = 'Masaje relajante';
+UPDATE servicios SET url_imagen = 'img/img_servicio_masaje_descontracturante.jpg' WHERE nombre = 'Masaje descontracturante';
 
 Crea las salas y relacionalas con sus respectivas sucursales, 4 salas por sucursal en esta prueba:
 
