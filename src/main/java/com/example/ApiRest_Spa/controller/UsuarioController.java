@@ -30,7 +30,7 @@ public class UsuarioController {
 
     @GetMapping("/{id}")
     public ResponseEntity<UsuarioResponse> obtenerUsuario(HttpServletRequest request,
-                                                          @PathVariable Long id) {
+            @PathVariable Long id) {
         String username = (String) request.getAttribute("username");
         Usuario autenticado = usuarioService.obtenerUsuarioPorNombre(username);
         if (autenticado == null) {
@@ -45,5 +45,15 @@ public class UsuarioController {
             throw new ResourceNotFoundException("Usuario no encontrado");
         }
         return ResponseEntity.ok(usuarioService.toResponse(usuario));
+    }
+
+    @GetMapping("/me")
+    public ResponseEntity<UsuarioResponse> obtenerMiPerfil(HttpServletRequest request) {
+        String username = (String) request.getAttribute("username");
+        Usuario autenticado = usuarioService.obtenerUsuarioPorNombre(username);
+        if (autenticado == null) {
+            throw new ResourceNotFoundException("Usuario autenticado no encontrado");
+        }
+        return ResponseEntity.ok(usuarioService.toResponse(autenticado));
     }
 }
