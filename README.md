@@ -265,7 +265,7 @@ VALUES
 Inserta los métodos de pago antes de sus pagos:
 ```sql
 INSERT INTO metodos_pago(nombre)
-VALUES ('Efectivo'), ('Tarjeta'), ('Transferencia');
+VALUES ('Efectivo'), ('Tarjeta'), ('Transferencia')('Paypal');
 ```
 
 Inserta un pago realizado por cada cita; como cada cliente tiene dos citas, quedan dos pagos pagados por cliente:
